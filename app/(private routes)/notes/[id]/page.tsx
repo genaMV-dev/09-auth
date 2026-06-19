@@ -1,4 +1,4 @@
-import { getNoteItem } from "@/lib/api"
+import { getNoteItem } from "@/lib/api/serverApi"
 import {
   dehydrate,
   HydrationBoundary,

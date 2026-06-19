@@ -4,6 +4,7 @@ import "./globals.css"
 import Header from "../components/Header/Header"
 import Footer from "../components/Footer/Footer"
 import TanStackProvider from "../components/TanStackProvider/TanStackProvider"
+import AuthProvider from "@/components/AuthProvider/AuthProvider"
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -44,10 +45,12 @@ export default function RootLayout({
     <html lang="en" className={`${fontRoboto.variable}`}>
       <body>
         <TanStackProvider>
+          <AuthProvider>
           <Header />
           {children}
           <Footer />
           {modal}
+          </AuthProvider>
         </TanStackProvider>
       </body>
     </html>

@@ -3,7 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import css from "./NoteForm.module.css"
 import { useRouter } from "next/navigation"
-import { createNote } from "@/lib/api"
+import { createNote } from "@/lib/api/clientApi"
 import { NewNoteBody } from "@/types/note"
 import { useDraftStore } from "@/lib/store/noteStore"
 import { ChangeEvent, FormEvent } from "react"

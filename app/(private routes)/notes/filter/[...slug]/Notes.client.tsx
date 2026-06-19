@@ -1,6 +1,6 @@
 "use client"
 
-import { getNotes, NoteApiResponse } from "@/lib/api"
+
 import { useQuery } from "@tanstack/react-query"
 import { useEffect, useRef, useState } from "react"
 import { useDebouncedCallback } from "use-debounce"
@@ -10,6 +10,8 @@ import SearchBox from "@/components/SearchBox/SearchBox"
 import Pagination from "@/components/Pagination/Pagination"
 import NoteList from "@/components/NoteList/NoteList"
 import Link from "next/link"
+import { getNotes, NoteApiResponse } from "@/lib/api/clientApi"
+
 
 interface NotesProps {
   tag?: NoteTag

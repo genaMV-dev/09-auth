@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 import CreateFormClient from "./CreateFormClient"
 
+
 export const metadata: Metadata = {
   title: "Create new Note",
   description: "Page for creating new note",

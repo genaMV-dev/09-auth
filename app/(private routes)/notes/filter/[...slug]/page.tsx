@@ -1,4 +1,4 @@
-import { getNotes } from "@/lib/api"
+
 import {
   dehydrate,
   HydrationBoundary,
@@ -7,6 +7,8 @@ import {
 import Notes from "./Notes.client"
 import type { NoteTag } from "@/types/note"
 import { Metadata } from "next"
+import { getNotes } from "@/lib/api/clientApi"
+
 
 type Props = {
   params: Promise<{

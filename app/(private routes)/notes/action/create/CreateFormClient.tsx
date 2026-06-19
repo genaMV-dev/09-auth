@@ -3,10 +3,10 @@
 import { useMutation } from "@tanstack/react-query"
 import css from "./CreateForm.module.css"
 import { useRouter } from "next/navigation"
-import { createNote } from "@/lib/api"
 import { NewNoteBody, NoteTag } from "@/types/note"
 import { useDraftStore } from "@/lib/store/noteStore"
 import { ChangeEvent } from "react"
+import { createNote } from "@/lib/api/clientApi"
 
 
 const CreateFormClient = () => {

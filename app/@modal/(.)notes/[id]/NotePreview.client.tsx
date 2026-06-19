@@ -1,7 +1,7 @@
 "use client"
 
 import Modal from "@/components/Modal/Modal"
-import { getNoteItem } from "@/lib/api"
+import { getNoteItem } from "@/lib/api/clientApi"
 import { useQuery } from "@tanstack/react-query"
 import { useParams, useRouter } from "next/navigation"
 

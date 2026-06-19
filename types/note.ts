@@ -22,3 +22,17 @@ export const NoteTags: NoteTag[] = [
   `Meeting`,
   `Shopping`,
 ]
+
+export interface LoginRequest{
+  email: string,
+  password: string
+}
+
+export interface SessionRes {
+  message: string
+}
+
+export interface UpdateMeReq{
+  username: string
+}
+
