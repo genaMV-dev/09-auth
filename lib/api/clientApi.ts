@@ -1,9 +1,6 @@
 import { LoginRequest, NewNoteBody, Note, NoteTag, SessionRes, UpdateMeReq } from "@/types/note"
 import { nextServer } from "./api"
 import { User } from "@/types/user"
-const NEXT_PUBLIC_NOTEHUB_TOKEN = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN
-
-const BASE_URL = "https://notehub-api.goit.study"
 
 export interface NoteApiResponse {
   notes: Note[]
@@ -53,33 +50,33 @@ export async function getNoteItem(Id: string): Promise<Note> {
   return res.data
 }
 
-export async function login(loginData: LoginRequest) {
+export async function login(loginData: LoginRequest): Promise<User> {
   const {data} = await nextServer.post<User>("/auth/login", loginData)
 
   return data
 }
 
-export async function register(registerData: LoginRequest) {
+export async function register(registerData: LoginRequest): Promise<User> {
   const {data} = await nextServer.post<User>("/auth/register", registerData)
 
   return data
 }
 
 
-export async function checkSession() {
+export async function checkSession(): Promise<SessionRes> {
   const {data} = await nextServer.get<SessionRes>("/auth/session")
 
   return data
 }
 
-export async function getMe() {
+export async function getMe(): Promise<User> {
   const {data} = await nextServer.get<User>("/users/me")
 
   return data
 }
 
 
-export async function updateMe(req: UpdateMeReq) {
+export async function updateMe(req: UpdateMeReq): Promise<User> {
   const {data} = await nextServer.patch<User>("/users/me", req)
 
   return data
@@ -87,8 +84,6 @@ export async function updateMe(req: UpdateMeReq) {
 
 
 
-export async function logout() {
-  const {data} = await nextServer.post<SessionRes>("/auth/logout")
-
-  return data
+export async function logout(): Promise<void> {
+  await nextServer.post<SessionRes>("/auth/logout")
 }

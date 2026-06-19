@@ -53,6 +53,7 @@ const Notes = ({ tag }: NotesProps) => {
   }, [data])
 
   const displayData: NoteApiResponse = data ?? { notes: [], totalPages: 0 }
+  const hasNotes = displayData.notes.length > 0
 
   const onChangePage = (page: number) => {
     setPage(page)
@@ -62,18 +63,18 @@ const Notes = ({ tag }: NotesProps) => {
     <div className={css.app}>
       <header className={css.toolbar}>
         <SearchBox value={inputValue} onChange={handleSearchChange} />
-        {displayData && displayData.totalPages > 1 && (
-          <Pagination
-            currentPage={page}
-            totalPages={displayData.totalPages}
-            onPageChange={onChangePage}
-          />
-        )}
         <Link className={css.button} href="/notes/action/create">
           Create note +
         </Link>
       </header>
-      <NoteList notes={displayData?.notes ?? []} />
+      {hasNotes && <NoteList notes={displayData.notes} />}
+      {displayData.totalPages > 1 && (
+        <Pagination
+          currentPage={page}
+          totalPages={displayData.totalPages}
+          onPageChange={onChangePage}
+        />
+      )}
     </div>
   )
 }

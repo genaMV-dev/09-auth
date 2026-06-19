@@ -2,6 +2,29 @@ import Link from "next/link"
 import css from "./ProfilePage.module.css"
 import Image from "next/image"
 import { getMe } from "@/lib/api/serverApi"
+import { Metadata } from "next"
+
+interface Props {
+  params: Promise<{ id: string }>
+}
+
+
+export const generateMetadata = async ({
+  params,
+}: Props): Promise<Metadata> => {
+  const user = await getMe()
+
+  return {
+    title: user.username,
+    description: user.email,
+    openGraph: {
+      title: user.username,
+      description: user.email,
+      url: `https://09-auth-five-pi.vercel.app/profile`,
+      images: [user.avatar],
+    },
+  }
+}
 
 const ProfilePage = async () => {
   const user = await getMe()
@@ -28,7 +51,7 @@ const ProfilePage = async () => {
         {user.username}
       </p>
       <p>
-        {user.username}
+        {user.email}
       </p>
     </div>
   </div>

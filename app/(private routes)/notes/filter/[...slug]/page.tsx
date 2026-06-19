@@ -7,7 +7,8 @@ import {
 import Notes from "./Notes.client"
 import type { NoteTag } from "@/types/note"
 import { Metadata } from "next"
-import { getNotes } from "@/lib/api/clientApi"
+import { getNotes } from "@/lib/api/serverApi"
+
 
 
 type Props = {

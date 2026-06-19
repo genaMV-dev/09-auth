@@ -5,10 +5,6 @@ import { nextServer } from './api';
 import { Note, NoteTag } from '@/types/note';
 import { User } from '@/types/user';
 
-const NEXT_PUBLIC_NOTEHUB_TOKEN = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN
-
-const BASE_URL = "https://notehub-api.goit.study"
-
 export interface NoteApiResponse {
   notes: Note[]
   totalPages: number
@@ -40,7 +36,8 @@ export async function getNotes({
   searchQuery,
   tag,
 }: NoteResponseParams): Promise<NoteApiResponse> {
-  const res = await nextServer.get<NoteApiResponse>(`${BASE_URL}/notes`, {
+  const cookieStore = await cookies()
+  const res = await nextServer.get<NoteApiResponse>("/notes", {
     params: {
       page,
       perPage,
@@ -48,7 +45,7 @@ export async function getNotes({
       tag,
     },
     headers: {
-      Authorization: `Bearer ${NEXT_PUBLIC_NOTEHUB_TOKEN}`,
+      Cookie: cookieStore.toString(),
     },
   })
 
@@ -56,9 +53,10 @@ export async function getNotes({
 }
 
 export async function getNoteItem(Id: string): Promise<Note> {
-  const res = await nextServer.get<Note>(`${BASE_URL}/notes/${Id}`, {
+  const cookieStore = await cookies()
+  const res = await nextServer.get<Note>(`/notes/${Id}`, {
     headers: {
-      Authorization: `Bearer ${NEXT_PUBLIC_NOTEHUB_TOKEN}`,
+      Cookie: cookieStore.toString(),
     },
   })
 
